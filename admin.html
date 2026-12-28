@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7b241c"><title>Admin Panel | श्री श्याम सेवा यात्रा 2027</title>
+  <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+  <script src="https://unpkg.com/html5-qrcode" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="back-home" href="index.html">← वेबसाइट</a><div class="brand-mark">ॐ</div><div><strong>यात्रा Admin Panel</strong><small>श्री श्याम सेवा यात्रा • 2027</small></div><span class="free-pill">ADMIN</span></header>
+<main class="admin-main">
+  <section id="adminLogin" class="panel login-panel">
+    <div class="eyebrow">सुरक्षित प्रवेश</div><h1>Admin <span>Login</span></h1><p class="muted">Admin Panel खोलने के लिए अपना Access Code डालें।</p>
+    <form id="loginForm"><div class="field"><label for="adminCode">Admin Access Code</label><input id="adminCode" type="password" inputmode="numeric" autocomplete="off" placeholder="Access Code डालें" required></div><button class="btn primary full" type="submit">Admin Panel खोलें</button><p id="loginError" class="error-text"></p></form>
+    <p class="note warning">यह शुरुआती डेमो लॉगिन है। असली वेबसाइट पर Admin Code को फ्रंटएंड में रखना सुरक्षित नहीं है। सार्वजनिक लॉन्च से पहले सर्वर-आधारित लॉगिन लगाना जरूरी है।</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="dash-head"><div><div class="eyebrow">जय श्री श्याम</div><h1>यात्रा Dashboard</h1><p class="muted">सभी रजिस्ट्रेशन और बस उपस्थिति का प्रबंधन</p></div><button id="logoutBtn" class="btn ghost">Logout</button></div>
+    <div class="stats-grid">
+      <article class="stat-card"><small>कुल बुकिंग</small><strong id="statBookings">0</strong></article>
+      <article class="stat-card"><small>कुल यात्री</small><strong id="statPeople">0</strong></article>
+      <article class="stat-card"><small>पहली बस में बैठे</small><strong id="statOut">0</strong></article>
+      <article class="stat-card"><small>दर्शन के बाद लौटे</small><strong id="statBack">0</strong></article>
+    </div>
+    <div class="admin-tabs"><button class="tab active" data-tab="registrations">सभी बुकिंग</button><button class="tab" data-tab="attendance">Attendance / QR Scan</button><button class="tab" data-tab="buses">बस प्रबंधन</button></div>
+
+    <section id="tab-registrations" class="panel admin-section">
+      <div class="section-title"><div><h2>सभी यात्री और बुकिंग</h2><p class="muted">नाम, मोबाइल, पता, फोटो और ग्रुप विवरण</p></div><button class="btn secondary" id="exportCsv">CSV डाउनलोड</button></div>
+      <div class="search-row"><input id="searchPeople" placeholder="नाम, मोबाइल या Booking ID खोजें"><select id="busFilter"><option value="">सभी बसें</option><option>बस 1</option><option>बस 2</option><option>बस 3</option><option>बस 4</option><option>बस 5</option><option value="unassigned">बस आवंटित नहीं</option></select></div>
+      <div id="bookingList" class="booking-list"></div>
+    </section>
+
+    <section id="tab-attendance" class="panel admin-section hidden">
+      <h2>QR Scanner और नाम से Attendance</h2><p class="muted">पहला QR बस में जाते समय और दूसरा दर्शन के बाद लौटकर बस में बैठते समय स्कैन करें।</p>
+      <div class="scanner-grid"><div><div id="qr-reader"></div><div class="actions left"><button class="btn primary" id="startScanner">कैमरा शुरू करें</button><button class="btn ghost" id="stopScanner">कैमरा बंद करें</button></div><p class="hint">कैमरा इस्तेमाल करने के लिए वेबसाइट HTTPS या localhost पर खुली होनी चाहिए।</p></div>
+      <div class="manual-box"><h3>नाम से Attendance</h3><div class="field"><label for="manualSearch">यात्री का नाम / मोबाइल / ID</label><input id="manualSearch" placeholder="यात्री खोजें"></div><div id="manualResults"></div><p class="note">बच्चों या फोन बंद होने की स्थिति में नाम चुनकर सही Attendance बटन दबाएँ।</p></div></div>
+      <div id="scanMessage" class="scan-message" aria-live="polite">स्कैन का इंतजार है।</div>
+      <h3>आज की Attendance सूची</h3><div id="attendanceList" class="booking-list"></div>
+    </section>
+
+    <section id="tab-buses" class="panel admin-section hidden">
+      <h2>पाँच बसों का प्रबंधन</h2><p class="muted">एक ग्रुप को एक ही बस देने के लिए Booking/Group के स्तर पर बस चुनें।</p>
+      <div id="busSummary" class="bus-grid"></div>
+      <div class="field"><label for="assignGroup">Booking / Group ID चुनें</label><select id="assignGroup"><option value="">पहले बुकिंग चुनें</option></select></div>
+      <div class="field"><label for="assignBus">बस आवंटित करें</label><select id="assignBus"><option value="">बस चुनें</option><option>बस 1</option><option>बस 2</option><option>बस 3</option><option>बस 4</option><option>बस 5</option></select></div>
+      <button class="btn primary" id="saveBus">बस आवंटन सेव करें</button><p class="hint">ग्रुप की सभी सदस्य प्रविष्टियों पर वही बस लागू होगी।</p>
+    </section>
+  </section>
+</main>
+<footer>जय श्री श्याम 🙏 <span>Admin Panel • यात्रा 2027</span></footer>
+<script src="admin.js" defer></script>
+</body></html>

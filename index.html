@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7b241c">
+  <title>श्री खाटूश्यामजी फागुन यात्रा 2027</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">ॐ</div>
+    <div><strong>श्री श्याम सेवा यात्रा</strong><small>फागुन यात्रा • 2027</small></div>
+    <span class="free-pill">पूर्णतः निःशुल्क</span>
+  </header>
+
+  <main>
+    <section id="welcome" class="hero panel">
+      <div class="eyebrow">जय श्री श्याम</div>
+      <h1>पाँचवीं फागुन यात्रा<br><span>खाटूश्यामजी 2027</span></h1>
+      <p class="lead">माल की ढाणी, सांगानेर से खाटूश्यामजी तक निःशुल्क बस यात्रा, भोजन और जलपान।</p>
+      <div class="route">
+        <div><b>माल की ढाणी</b><small>यात्रा प्रारंभ</small></div><i>→</i>
+        <div><b>रींगस</b><small>पैदल यात्रा का विकल्प</small></div><i>→</i>
+        <div><b>खाटू धाम</b><small>बाबा के दर्शन</small></div>
+      </div>
+      <div class="info-grid">
+        <article><strong>5 बसें</strong><small>2027 की प्रस्तावित यात्रा</small></article>
+        <article><strong>निःशुल्क</strong><small>बस, भोजन और पानी</small></article>
+        <article><strong>2 QR Code</strong><small>जाते और लौटते समय उपस्थिति</small></article>
+      </div>
+      <h2>यात्रा कैसे होगी?</h2>
+      <ol class="plan">
+        <li>बस माल की ढाणी, सांगानेर से रवाना होगी।</li>
+        <li>रींगस में रुकने पर इच्छुक यात्री वहाँ से पैदल खाटू जा सकते हैं।</li>
+        <li>बस खाटूश्यामजी की निर्धारित पार्किंग में खड़ी रहेगी।</li>
+        <li>दर्शन के बाद यात्री अपनी निर्धारित बस में वापस बैठेंगे।</li>
+        <li>वापसी में भोजन और जलपान की व्यवस्था निःशुल्क रहेगी।</li>
+        <li>बस सभी यात्रियों को माल की ढाणी, सांगानेर वापस छोड़ेगी।</li>
+      </ol>
+      <div class="actions"><button class="btn primary" id="startBooking">बुकिंग शुरू करें</button><button class="btn ghost" id="skipIntro">Skip करें</button></div>
+      <p class="note">यात्रा की अंतिम तारीख, प्रस्थान समय और बस संबंधी निर्देश आयोजक बाद में घोषित करेंगे।</p>
+    </section>
+
+    <section id="booking" class="panel hidden">
+      <div class="step-label">यात्री पंजीकरण</div>
+      <h1>बुकिंग का प्रकार चुनें</h1>
+      <p class="muted">ग्रुप बुकिंग में एक साथ रजिस्टर किए गए सभी सदस्यों को एक ही ग्रुप/बस आवंटन में रखा जाएगा।</p>
+      <div class="choice-grid">
+        <button class="choice" data-type="single"><span>👤</span><b>Single Person Booking</b><small>केवल एक यात्री</small></button>
+        <button class="choice" data-type="group"><span>👨‍👩‍👧‍👦</span><b>Group Booking</b><small>परिवार और साथ के सदस्य</small></button>
+      </div>
+      <div id="formArea" class="hidden">
+        <div class="form-heading"><h2 id="formTitle">यात्री की जानकारी</h2><span class="tag" id="bookingTag"></span></div>
+        <form id="registrationForm">
+          <div class="field">
+            <label for="leaderName">मुख्य यात्री का पूरा नाम *</label>
+            <input id="leaderName" required maxlength="70" placeholder="पूरा नाम">
+          </div>
+          <div class="field">
+            <label for="mobile">मोबाइल नंबर *</label>
+            <div class="inline"><input id="mobile" required inputmode="numeric" maxlength="10" placeholder="10 अंकों का मोबाइल नंबर"><button type="button" class="btn secondary" id="sendOtp">OTP भेजें</button></div>
+            <small class="hint">डेमो मोड: असली SMS OTP अभी कनेक्ट नहीं है। टेस्ट OTP स्क्रीन पर दिखेगा।</small>
+          </div>
+          <div class="field hidden" id="otpField">
+            <label for="otp">OTP डालें *</label>
+            <div class="inline"><input id="otp" inputmode="numeric" maxlength="6" placeholder="6 अंकों का OTP"><button type="button" class="btn secondary" id="verifyOtp">Verify OTP</button></div>
+            <small id="otpStatus" class="hint"></small>
+          </div>
+          <div class="field">
+            <label for="address">घर का पूरा पता *</label>
+            <textarea id="address" required rows="3" placeholder="मकान नंबर, गली, क्षेत्र, शहर"></textarea>
+          </div>
+          <div class="field">
+            <label for="leaderPhoto">मुख्य यात्री की फोटो *</label>
+            <input id="leaderPhoto" type="file" accept="image/*" required>
+            <small class="hint">स्पष्ट चेहरा दिखने वाली फोटो चुनें।</small>
+          </div>
+          <div id="membersArea" class="hidden">
+            <div class="form-heading"><h2>ग्रुप के सदस्य</h2><span class="hint">मुख्य यात्री के अलावा</span></div>
+            <div class="field"><label for="memberCount">कितने अतिरिक्त सदस्य हैं?</label><input id="memberCount" type="number" min="1" max="19" value="1"></div>
+            <div id="memberFields"></div>
+          </div>
+          <label class="consent"><input type="checkbox" id="consent" required> मैं पुष्टि करता/करती हूँ कि दी गई जानकारी सही है और यात्रा के आयोजकों द्वारा दिए गए निर्देशों का पालन करूँगा/करूँगी।</label>
+          <button class="btn primary full" type="submit">रजिस्ट्रेशन करें और QR टिकट बनाएँ</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="ticket" class="panel hidden">
+      <div class="success-icon">✓</div>
+      <div class="eyebrow">पंजीकरण पूरा हुआ (डेमो)</div>
+      <h1>आपकी यात्रा बुकिंग</h1>
+      <p class="muted">नीचे हर यात्री के दो अलग QR Code हैं। पहला जाते समय और दूसरा दर्शन के बाद लौटकर बस में बैठते समय स्कैन होगा।</p>
+      <div id="ticketList"></div>
+      <div class="actions"><button class="btn primary" id="printTicket">टिकट प्रिंट / PDF सेव करें</button><button class="btn ghost" id="newBooking">नई बुकिंग</button></div>
+      <p class="note warning">महत्वपूर्ण: यह अभी फ्रंटएंड डेमो है। बुकिंग इस ब्राउज़र में ही सेव होती है। वास्तविक OTP, सभी डिवाइस पर डेटा, बस आवंटन और QR स्कैन के लिए सुरक्षित सर्वर व Admin Panel जोड़ना होगा।</p>
+    </section>
+  </main>
+
+  <footer>जय श्री श्याम 🙏 <span>श्री श्याम सेवा यात्रा • 2027</span><a class="admin-link" href="admin.html">Admin Panel</a></footer>
+  <script src="app.js"></script>
+</body>
+</html>
